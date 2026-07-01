@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Email Reply Generator</title>
+    <a href="/about">
+<button type="button">
+About Project
+</button>
+</a>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+function copyReply() {
+    let text = document.getElementById("replyBox");
+
+    text.select();
+    text.setSelectionRange(0, 99999);
+
+    navigator.clipboard.writeText(text.value);
+
+    alert("Reply Copied!");
+}
+</script>
+<script>
+function loading(){
+    document.getElementById("btn").innerHTML="Generating...";
+}
+</script>
+<body>
+
+<div class="container">
+
+    <h1>📧 Smart Email Reply Generator</h1>
+    <a href="/about">
+    <button type="button">ℹ️ About</button>
+</a>
+
+<a href="/contact">
+    <button type="button">📞 Contact</button>
+</a>
+
+<br><br>
+
+    <form method="POST" onsubmit="loading()">
+
+        <textarea
+            name="email"
+            rows="10"
+            placeholder="Paste email content here..."
+            required></textarea>
+
+        <br><br>
+
+        <select name="tone">
+    <option>Formal</option>
+    <option>Casual</option>
+    <option>Friendly</option>
+    <option>Professional</option>
+    <option>Confident</option>
+    <option>Apologetic</option>
+    <option>Grateful</option>
+</select>
+
+<br><br>
+
+<button id="btn" type="submit">
+    🚀 Generate Reply
+</button>
+
+<button type="button" onclick="copyReply()">
+    📋 Copy Reply
+</button>
+
+<button type="reset">
+    🗑 Clear
+</button>
+    </form>
+
+    {% if reply %}
+
+<h2>Generated Reply</h2>
+
+<textarea id="replyBox" rows="10" readonly>{{ reply }}</textarea>
+
+<br><br>
+
+<button type="reset">
+
+Clear
+
+</button>
+
+{% endif %}

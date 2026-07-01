@@ -1,0 +1,71 @@
+body{
+
+    background:#121212;
+
+    color:white;
+
+    font-family:Arial;
+
+}
+
+.container{
+
+    width:70%;
+
+    margin:auto;
+
+    margin-top:40px;
+
+    background:#1e1e1e;
+
+    padding:30px;
+
+    border-radius:15px;
+
+}
+
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    border:none;
+
+    background:#2b2b2b;
+
+    color:white;
+
+}
+
+select{
+
+    padding:10px;
+
+    border-radius:8px;
+
+}
+
+button{
+
+    background:#00c853;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#00e676;
+
+}
